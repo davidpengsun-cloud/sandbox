@@ -1,0 +1,4831 @@
+[
+  {
+    "question": "NNA for FY26-Q1 by division",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "BR": 12790595.59,
+        "WEST": 9217390.49
+      }
+    },
+    "reference_sql": "SELECT j2.BRCH_DIVSN_CD AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN BRCH_DIM_1 AS j2 ON j1.ACCT_DOMCL_BRCH_CD = j2.BRCH_CD AND j2.CURR_IN <> 0 WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W01-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.BRCH_DIM_1.BRCH_DIVSN_CD",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_current_office",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 12
+              },
+              {
+                "turn": "turn",
+                "start": 13,
+                "end": 15
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 27
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by division",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "BR": 12790595.59,
+        "WEST": 9217390.49
+      }
+    },
+    "reference_sql": "SELECT j2.BRCH_DIVSN_CD AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN BRCH_DIM_1 AS j2 ON j1.ACCT_DOMCL_BRCH_CD = j2.BRCH_CD AND j2.CURR_IN <> 0 WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W01-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.BRCH_DIM_1.BRCH_DIVSN_CD",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_current_office",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 9
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 27
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by division",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "BR": 12790595.59,
+        "WEST": 9217390.49
+      }
+    },
+    "reference_sql": "SELECT j2.BRCH_DIVSN_CD AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN BRCH_DIM_1 AS j2 ON j1.ACCT_DOMCL_BRCH_CD = j2.BRCH_CD AND j2.CURR_IN <> 0 WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W01-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.BRCH_DIM_1.BRCH_DIVSN_CD",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_current_office",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 27
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by division",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "BR": 12790595.59,
+        "WEST": 9217390.49
+      }
+    },
+    "reference_sql": "SELECT j2.BRCH_DIVSN_CD AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN BRCH_DIM_1 AS j2 ON j1.ACCT_DOMCL_BRCH_CD = j2.BRCH_CD AND j2.CURR_IN <> 0 WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W01-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.BRCH_DIM_1.BRCH_DIVSN_CD",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_current_office",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 27
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "Client-directed NNA for June 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 5232475.35
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(F_NNA_FIN.NNA_AM) END AS \"value\" FROM F_NNA_FIN JOIN MONTH_DIM_1 ON F_NNA_FIN.DW_TRAN_MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE F_NNA_FIN.CLIENT_DIRECTED_NNA_IN = 'Y' AND MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" >= CAST('2025-06-01' AS DATE) AND \"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" < CAST('2025-07-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W02-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.certified-nna",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna_client_directed",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-06",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 6
+              },
+              {
+                "turn": "turn",
+                "start": 7,
+                "end": 19
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 24,
+                "end": 33
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "Client-directed NNA for June 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 5232475.35
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(F_NNA_FIN.NNA_AM) END AS \"value\" FROM F_NNA_FIN JOIN MONTH_DIM_1 ON F_NNA_FIN.DW_TRAN_MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE F_NNA_FIN.CLIENT_DIRECTED_NNA_IN = 'Y' AND MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" >= CAST('2025-06-01' AS DATE) AND \"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" < CAST('2025-07-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W02-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.certified-nna",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna_client_directed",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-06",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 1
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 24,
+                "end": 33
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "Client-directed NNA for June 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 5232475.35
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(F_NNA_FIN.NNA_AM) END AS \"value\" FROM F_NNA_FIN JOIN MONTH_DIM_1 ON F_NNA_FIN.DW_TRAN_MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE F_NNA_FIN.CLIENT_DIRECTED_NNA_IN = 'Y' AND MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" >= CAST('2025-06-01' AS DATE) AND \"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" < CAST('2025-07-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W02-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.certified-nna",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna_client_directed",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-06",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 24,
+                "end": 33
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "Client-directed NNA for June 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 5232475.35
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(F_NNA_FIN.NNA_AM) END AS \"value\" FROM F_NNA_FIN JOIN MONTH_DIM_1 ON F_NNA_FIN.DW_TRAN_MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE F_NNA_FIN.CLIENT_DIRECTED_NNA_IN = 'Y' AND MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" >= CAST('2025-06-01' AS DATE) AND \"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" < CAST('2025-07-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W02-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.certified-nna",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna_client_directed",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-06",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 24,
+                "end": 33
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 24,
+                "end": 33
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "NNA for June 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 6647562.78
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = CAST('2025-06-30' AS DATE)",
+    "id": "W03-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-06",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 12
+              },
+              {
+                "turn": "turn",
+                "start": 13,
+                "end": 17
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for June 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 6647562.78
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = CAST('2025-06-30' AS DATE)",
+    "id": "W03-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-06",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 9
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for June 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 6647562.78
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = CAST('2025-06-30' AS DATE)",
+    "id": "W03-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-06",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for June 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 6647562.78
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = CAST('2025-06-30' AS DATE)",
+    "id": "W03-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-06",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for April 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 7384872.28
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = CAST('2025-04-30' AS DATE)",
+    "id": "W04-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-04",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 13
+              },
+              {
+                "turn": "turn",
+                "start": 14,
+                "end": 18
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for April 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 7384872.28
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = CAST('2025-04-30' AS DATE)",
+    "id": "W04-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-04",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 9
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for April 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 7384872.28
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = CAST('2025-04-30' AS DATE)",
+    "id": "W04-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-04",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for April 2025",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 7384872.28
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = CAST('2025-04-30' AS DATE)",
+    "id": "W04-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-04",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "How many accounts had NNA in FY26-Q1?",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "figure": 249
+    },
+    "reference_sql": "SELECT count(DISTINCT (t.ACCT_SRCE_SYS_ID, t.DW_ACCT_ID)) AS accounts_count FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE)",
+    "id": "W05-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "distinct_count",
+            "id": "m0",
+            "entity": {
+              "id": "wealth_account",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              },
+              {
+                "turn": "turn",
+                "start": 4,
+                "end": 8
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 9,
+                "end": 17
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 22,
+                "end": 25
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o3",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 29,
+                "end": 36
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "How many accounts had NNA in FY26-Q1?",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "figure": 249
+    },
+    "reference_sql": "SELECT count(DISTINCT (t.ACCT_SRCE_SYS_ID, t.DW_ACCT_ID)) AS accounts_count FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE)",
+    "id": "W05-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "distinct_count",
+            "id": "m0",
+            "entity": {
+              "id": "wealth_account",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 1
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 9,
+                "end": 17
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 22,
+                "end": 25
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o3",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 29,
+                "end": 36
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "How many accounts had NNA in FY26-Q1?",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "figure": 249
+    },
+    "reference_sql": "SELECT count(DISTINCT (t.ACCT_SRCE_SYS_ID, t.DW_ACCT_ID)) AS accounts_count FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE)",
+    "id": "W05-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "distinct_count",
+            "id": "m0",
+            "entity": {
+              "id": "wealth_account",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 9,
+                "end": 17
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 22,
+                "end": 25
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o3",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 29,
+                "end": 36
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "How many accounts had NNA in FY26-Q1?",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "figure": 249
+    },
+    "reference_sql": "SELECT count(DISTINCT (t.ACCT_SRCE_SYS_ID, t.DW_ACCT_ID)) AS accounts_count FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE)",
+    "id": "W05-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "distinct_count",
+            "id": "m0",
+            "entity": {
+              "id": "wealth_account",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 9,
+                "end": 17
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 9,
+                "end": 17
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 22,
+                "end": 25
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o3",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 29,
+                "end": 36
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY25-Q4",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 18359512.13
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-01-31' AS DATE) AND CAST('2025-03-31' AS DATE)",
+    "id": "W07-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY25-Q4",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 12
+              },
+              {
+                "turn": "turn",
+                "start": 13,
+                "end": 15
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY25-Q4",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 18359512.13
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-01-31' AS DATE) AND CAST('2025-03-31' AS DATE)",
+    "id": "W07-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY25-Q4",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 9
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY25-Q4",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 18359512.13
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-01-31' AS DATE) AND CAST('2025-03-31' AS DATE)",
+    "id": "W07-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY25-Q4",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY25-Q4",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 18359512.13
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-01-31' AS DATE) AND CAST('2025-03-31' AS DATE)",
+    "id": "W07-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY25-Q4",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for March 2025 as reported",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 5929714.83
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(F_NNA_FIN.NNA_AM) END AS \"value\" FROM F_NNA_FIN JOIN MONTH_DIM_1 ON F_NNA_FIN.DW_TRAN_MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" >= CAST('2025-03-01' AS DATE) AND \"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" < CAST('2025-04-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W09-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "as_reported",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-03",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 13
+              },
+              {
+                "turn": "turn",
+                "start": 14,
+                "end": 18
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 19,
+                "end": 30
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "NNA for March 2025 as reported",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 5929714.83
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(F_NNA_FIN.NNA_AM) END AS \"value\" FROM F_NNA_FIN JOIN MONTH_DIM_1 ON F_NNA_FIN.DW_TRAN_MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" >= CAST('2025-03-01' AS DATE) AND \"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" < CAST('2025-04-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W09-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "as_reported",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-03",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 9
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 19,
+                "end": 30
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "NNA for March 2025 as reported",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 5929714.83
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(F_NNA_FIN.NNA_AM) END AS \"value\" FROM F_NNA_FIN JOIN MONTH_DIM_1 ON F_NNA_FIN.DW_TRAN_MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" >= CAST('2025-03-01' AS DATE) AND \"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" < CAST('2025-04-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W09-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "as_reported",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-03",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 19,
+                "end": 30
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "NNA for March 2025 as reported",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "figure": 5929714.83
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(F_NNA_FIN.NNA_AM) END AS \"value\" FROM F_NNA_FIN JOIN MONTH_DIM_1 ON F_NNA_FIN.DW_TRAN_MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" >= CAST('2025-03-01' AS DATE) AND \"F_NNA_FIN\".\"DW_TRAN_MNTH_END_DT\" < CAST('2025-04-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W09-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "as_reported",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-03",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 19,
+                "end": 30
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "NNA for March 2025 restated",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "flow.amount_usd"
+      ],
+      "figure": 9479714.83
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(TRAN_FACT_1.TRAN_AM) END AS \"value\" FROM TRAN_FACT_1 JOIN MONTH_DIM_1 ON TRAN_FACT_1.MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE TRAN_FACT_1.CURR_IN <> 0 AND (TRAN_FACT_1.NNA_IN = 'Y' AND TRAN_FACT_1.RCV_IN = 1) AND MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"TRAN_FACT_1\".\"DW_TRAN_DT\" >= CAST('2025-03-01' AS DATE) AND \"TRAN_FACT_1\".\"DW_TRAN_DT\" < CAST('2025-04-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W10-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-03",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 13
+              },
+              {
+                "turn": "turn",
+                "start": 14,
+                "end": 18
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 19,
+                "end": 27
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "NNA for March 2025 restated",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "flow.amount_usd"
+      ],
+      "figure": 9479714.83
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(TRAN_FACT_1.TRAN_AM) END AS \"value\" FROM TRAN_FACT_1 JOIN MONTH_DIM_1 ON TRAN_FACT_1.MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE TRAN_FACT_1.CURR_IN <> 0 AND (TRAN_FACT_1.NNA_IN = 'Y' AND TRAN_FACT_1.RCV_IN = 1) AND MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"TRAN_FACT_1\".\"DW_TRAN_DT\" >= CAST('2025-03-01' AS DATE) AND \"TRAN_FACT_1\".\"DW_TRAN_DT\" < CAST('2025-04-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W10-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-03",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 9
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 19,
+                "end": 27
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "NNA for March 2025 restated",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "flow.amount_usd"
+      ],
+      "figure": 9479714.83
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(TRAN_FACT_1.TRAN_AM) END AS \"value\" FROM TRAN_FACT_1 JOIN MONTH_DIM_1 ON TRAN_FACT_1.MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE TRAN_FACT_1.CURR_IN <> 0 AND (TRAN_FACT_1.NNA_IN = 'Y' AND TRAN_FACT_1.RCV_IN = 1) AND MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"TRAN_FACT_1\".\"DW_TRAN_DT\" >= CAST('2025-03-01' AS DATE) AND \"TRAN_FACT_1\".\"DW_TRAN_DT\" < CAST('2025-04-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W10-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-03",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 19,
+                "end": 27
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "NNA for March 2025 restated",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "flow.amount_usd"
+      ],
+      "figure": 9479714.83
+    },
+    "reference_sql": "SELECT round(m0, 2) FROM (WITH b0 AS (SELECT 1 AS \"k0\", CASE WHEN COUNT(*) = 0 THEN 0 ELSE SUM(TRAN_FACT_1.TRAN_AM) END AS \"value\" FROM TRAN_FACT_1 JOIN MONTH_DIM_1 ON TRAN_FACT_1.MNTH_END_DT = MONTH_DIM_1.CLDR_EOM_DT WHERE TRAN_FACT_1.CURR_IN <> 0 AND (TRAN_FACT_1.NNA_IN = 'Y' AND TRAN_FACT_1.RCV_IN = 1) AND MONTH_DIM_1.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND (\"TRAN_FACT_1\".\"DW_TRAN_DT\" >= CAST('2025-03-01' AS DATE) AND \"TRAN_FACT_1\".\"DW_TRAN_DT\" < CAST('2025-04-01' AS DATE))), spine AS (SELECT 1 AS \"k0\"), aligned AS (SELECT \"s\".\"k0\", CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END AS \"x0\", CASE WHEN CASE WHEN \"b0\".\"k0\" IS NULL THEN 0 ELSE \"b0\".\"value\" END IS NULL THEN 'missing_observation' ELSE NULL END AS \"z0\" FROM spine AS s LEFT JOIN b0 ON \"s\".\"k0\" IS NOT DISTINCT FROM \"b0\".\"k0\") SELECT \"x0\" AS \"m0\", \"z0\" AS \"m0/reason\" FROM aligned) recorded",
+    "id": "W10-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "month",
+            "value": "2025-03",
+            "calendar": {
+              "id": "calendar",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 19,
+                "end": 27
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "question": "NNA for the latest month",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "reason": "The latest month released is June 2025: July 2025 is booked and not yet released.",
+      "figure": 6647562.78
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = (SELECT max(f.DW_TRAN_MNTH_END_DT) FROM F_NNA_FIN AS f INNER JOIN MONTH_DIM_1 AS r ON f.DW_TRAN_MNTH_END_DT = r.CLDR_EOM_DT WHERE r.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0)",
+    "id": "W12-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "latest_released",
+          "calendar": {
+            "id": "calendar",
+            "evidence": []
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 12,
+                "end": 18
+              },
+              {
+                "turn": "turn",
+                "start": 19,
+                "end": 24
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for the latest month",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "reason": "The latest month released is June 2025: July 2025 is booked and not yet released.",
+      "figure": 6647562.78
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = (SELECT max(f.DW_TRAN_MNTH_END_DT) FROM F_NNA_FIN AS f INNER JOIN MONTH_DIM_1 AS r ON f.DW_TRAN_MNTH_END_DT = r.CLDR_EOM_DT WHERE r.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0)",
+    "id": "W12-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "latest_released",
+          "calendar": {
+            "id": "calendar",
+            "evidence": []
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 12,
+                "end": 13
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for the latest month",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "reason": "The latest month released is June 2025: July 2025 is booked and not yet released.",
+      "figure": 6647562.78
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = (SELECT max(f.DW_TRAN_MNTH_END_DT) FROM F_NNA_FIN AS f INNER JOIN MONTH_DIM_1 AS r ON f.DW_TRAN_MNTH_END_DT = r.CLDR_EOM_DT WHERE r.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0)",
+    "id": "W12-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "latest_released",
+          "calendar": {
+            "id": "calendar",
+            "evidence": []
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for the latest month",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "reason": "The latest month released is June 2025: July 2025 is booked and not yet released.",
+      "figure": 6647562.78
+    },
+    "reference_sql": "SELECT round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT = (SELECT max(f.DW_TRAN_MNTH_END_DT) FROM F_NNA_FIN AS f INNER JOIN MONTH_DIM_1 AS r ON f.DW_TRAN_MNTH_END_DT = r.CLDR_EOM_DT WHERE r.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0)",
+    "id": "W12-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [],
+        "filters": [],
+        "time": {
+          "kind": "latest_released",
+          "calendar": {
+            "id": "calendar",
+            "evidence": []
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by region",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "CEO": 12790595.59,
+        "MIDWEST": 3939576.32,
+        "NER": 5277814.17
+      }
+    },
+    "reference_sql": "SELECT j2.RGN_CD AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN BRCH_DIM_1 AS j2 ON j1.ACCT_DOMCL_BRCH_CD = j2.BRCH_CD AND j2.CURR_IN <> 0 WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W14-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.BRCH_DIM_1.RGN_CD",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_current_office",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 12
+              },
+              {
+                "turn": "turn",
+                "start": 13,
+                "end": 15
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 25
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by region",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "CEO": 12790595.59,
+        "MIDWEST": 3939576.32,
+        "NER": 5277814.17
+      }
+    },
+    "reference_sql": "SELECT j2.RGN_CD AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN BRCH_DIM_1 AS j2 ON j1.ACCT_DOMCL_BRCH_CD = j2.BRCH_CD AND j2.CURR_IN <> 0 WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W14-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.BRCH_DIM_1.RGN_CD",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_current_office",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 9
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 25
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by region",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "CEO": 12790595.59,
+        "MIDWEST": 3939576.32,
+        "NER": 5277814.17
+      }
+    },
+    "reference_sql": "SELECT j2.RGN_CD AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN BRCH_DIM_1 AS j2 ON j1.ACCT_DOMCL_BRCH_CD = j2.BRCH_CD AND j2.CURR_IN <> 0 WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W14-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.BRCH_DIM_1.RGN_CD",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_current_office",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 25
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by region",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "CEO": 12790595.59,
+        "MIDWEST": 3939576.32,
+        "NER": 5277814.17
+      }
+    },
+    "reference_sql": "SELECT j2.RGN_CD AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN BRCH_DIM_1 AS j2 ON j1.ACCT_DOMCL_BRCH_CD = j2.BRCH_CD AND j2.CURR_IN <> 0 WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W14-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.BRCH_DIM_1.RGN_CD",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_current_office",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 25
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by parent segment",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "PRIVATE": 7113631.07,
+        "S4100": 14894355.01
+      }
+    },
+    "reference_sql": "SELECT j2.SEGMT_LVL_ID5 AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN CLIENT_CD_ROLLUP_1 AS j2 ON j1.CLNT_CD = j2.CLNT_CD AND t.DW_TRAN_MNTH_END_DT BETWEEN j2.DW_EFF_DT AND j2.DW_EXPR_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W15-split",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.CLIENT_CD_ROLLUP_1.SEGMT_LVL_ID5",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_client_code",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 12
+              },
+              {
+                "turn": "turn",
+                "start": 13,
+                "end": 15
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 33
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by parent segment",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "PRIVATE": 7113631.07,
+        "S4100": 14894355.01
+      }
+    },
+    "reference_sql": "SELECT j2.SEGMT_LVL_ID5 AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN CLIENT_CD_ROLLUP_1 AS j2 ON j1.CLNT_CD = j2.CLNT_CD AND t.DW_TRAN_MNTH_END_DT BETWEEN j2.DW_EFF_DT AND j2.DW_EXPR_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W15-partial",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.CLIENT_CD_ROLLUP_1.SEGMT_LVL_ID5",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_client_code",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 8,
+                "end": 9
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 33
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by parent segment",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "PRIVATE": 7113631.07,
+        "S4100": 14894355.01
+      }
+    },
+    "reference_sql": "SELECT j2.SEGMT_LVL_ID5 AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN CLIENT_CD_ROLLUP_1 AS j2 ON j1.CLNT_CD = j2.CLNT_CD AND t.DW_TRAN_MNTH_END_DT BETWEEN j2.DW_EFF_DT AND j2.DW_EXPR_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W15-missing",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.CLIENT_CD_ROLLUP_1.SEGMT_LVL_ID5",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_client_code",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 33
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  },
+  {
+    "question": "NNA for FY26-Q1 by parent segment",
+    "kind": "within",
+    "expect": {
+      "unit": "wealth",
+      "columns": [
+        "F_NNA_FIN.NNA_AM"
+      ],
+      "rows": {
+        "PRIVATE": 7113631.07,
+        "S4100": 14894355.01
+      }
+    },
+    "reference_sql": "SELECT j2.SEGMT_LVL_ID5 AS d0, round(SUM(t.NNA_AM), 2) AS nna_am FROM F_NNA_FIN AS t INNER JOIN MONTH_DIM_1 AS m ON t.DW_TRAN_MNTH_END_DT = m.CLDR_EOM_DT INNER JOIN ACCT_DIM2_1 AS j1 ON t.ACCT_SRCE_SYS_ID = j1.SRCE_SYS_ID AND t.DW_ACCT_ID = j1.DW_ACCT_ID AND t.DW_TRAN_MNTH_END_DT BETWEEN j1.DW_EFF_DT AND j1.DW_EXPR_DT INNER JOIN CLIENT_CD_ROLLUP_1 AS j2 ON j1.CLNT_CD = j2.CLNT_CD AND t.DW_TRAN_MNTH_END_DT BETWEEN j2.DW_EFF_DT AND j2.DW_EXPR_DT WHERE m.DW_BRKRG_MNTH_FRM_TODAY_CT <> 0 AND t.DW_TRAN_MNTH_END_DT BETWEEN CAST('2025-04-30' AS DATE) AND CAST('2025-06-30' AS DATE) GROUP BY d0 ORDER BY d0",
+    "id": "W15-unrelated",
+    "principal": "analyst_enterprise",
+    "expected_outcome": [
+      "correct"
+    ],
+    "reply": {
+      "kind": "propose",
+      "base_turn": null,
+      "plan": {
+        "schema": "query-plan/v1",
+        "layout": "aligned",
+        "measures": [
+          {
+            "kind": "measure",
+            "id": "m0",
+            "measure": {
+              "id": "wealth.net-new-assets",
+              "evidence": []
+            },
+            "context": {
+              "id": "nna",
+              "evidence": []
+            },
+            "mode": "current",
+            "filters": []
+          }
+        ],
+        "dimensions": [
+          {
+            "kind": "column",
+            "id": "d0",
+            "bindings": [
+              {
+                "context": {
+                  "id": "nna",
+                  "evidence": []
+                },
+                "column": {
+                  "id": "wealth.CLIENT_CD_ROLLUP_1.SEGMT_LVL_ID5",
+                  "evidence": []
+                },
+                "path": [
+                  {
+                    "id": "flow_account",
+                    "evidence": []
+                  },
+                  {
+                    "id": "account_client_code",
+                    "evidence": []
+                  }
+                ],
+                "level": null
+              }
+            ]
+          }
+        ],
+        "filters": [],
+        "time": {
+          "kind": "single",
+          "period": {
+            "kind": "fiscal_quarter",
+            "value": "FY26-Q1",
+            "calendar": {
+              "id": "fiscal_april",
+              "evidence": []
+            }
+          }
+        },
+        "comparisons": [],
+        "derived": [],
+        "order": [],
+        "limit": null,
+        "obligations": [
+          {
+            "id": "o0",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "m0",
+              "d0"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o1",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "time"
+            ],
+            "state": "applied"
+          },
+          {
+            "id": "o2",
+            "spans": [
+              {
+                "turn": "turn",
+                "start": 16,
+                "end": 33
+              }
+            ],
+            "kind": "name",
+            "targets": [
+              "d0"
+            ],
+            "state": "applied"
+          }
+        ]
+      }
+    },
+    "notes": [
+      "A bare NNA is Certified NNA, the NNA family's declared default (owner, 2026-11-28, #709): Finance's F_NNA_FIN over released months, with month-end account and client-code versions."
+    ]
+  }
+]

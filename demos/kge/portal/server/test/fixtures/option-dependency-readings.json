@@ -1,0 +1,235 @@
+{
+ "readings": [
+  {
+   "question": "What was TIV by zone for June 2025?",
+   "bindings": [
+    {
+     "text": "TIV",
+     "start": 9,
+     "end": 12,
+     "kind": "term",
+     "term": "Audited TIV",
+     "by": "default_alias",
+     "context": "Audited tiv"
+    },
+    {
+     "text": "by",
+     "start": 13,
+     "end": 15,
+     "kind": "unread"
+    },
+    {
+     "text": "zone",
+     "start": 16,
+     "end": 20,
+     "kind": "unread"
+    },
+    {
+     "text": "June 2025",
+     "start": 25,
+     "end": 34,
+     "kind": "period",
+     "label": "June 2025"
+    }
+   ],
+   "open_items": [
+    {
+     "item": "term",
+     "resolution": "default",
+     "text": "TIV",
+     "start": 9,
+     "end": 12,
+     "family": {
+      "id": "insured-value",
+      "head_phrases": [
+       "tiv",
+       "insured value"
+      ],
+      "default": "audited-tiv"
+     },
+     "options": [
+      {
+       "label": "Opening TIV",
+       "id": "opening-tiv",
+       "definition": "Insured value as the policy stood when it was first bound.",
+       "kind": "term",
+       "default_alias": false
+      },
+      {
+       "label": "Audited TIV",
+       "id": "audited-tiv",
+       "definition": "Insured value after the annual audit adjusted it.",
+       "kind": "term",
+       "default_alias": true
+      },
+      {
+       "label": "Ceded TIV",
+       "id": "ceded-tiv",
+       "definition": "Insured value passed to a reinsurer.",
+       "kind": "term",
+       "default_alias": false
+      }
+     ]
+    },
+    {
+     "item": "question",
+     "resolution": "unanswerable",
+     "reason": "“by”, “zone” in the question match no certified definition, so they cannot be applied. No figure is given.",
+     "options": []
+    },
+    {
+     "item": "grouping",
+     "resolution": "clarify",
+     "text": "zone",
+     "start": 16,
+     "end": 20,
+     "options": [
+      {
+       "label": "Line of business: PROP, GL, AUTO or WC",
+       "phrases": [
+        "by policy zone"
+       ],
+       "only_under": {
+        "family": "insured-value",
+        "options": [
+         "opening-tiv",
+         "ceded-tiv"
+        ]
+       }
+      },
+      {
+       "label": "Two-letter code of the state the risk is written in",
+       "phrases": [
+        "by insured zone",
+        "state"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "question": "What was premium and TIV for June 2025?",
+   "bindings": [
+    {
+     "text": "premium",
+     "start": 9,
+     "end": 16,
+     "kind": "term",
+     "term": "Gross Written Premium",
+     "by": "default_alias",
+     "context": "Gross written premium",
+     "time_mode": "current"
+    },
+    {
+     "text": "TIV",
+     "start": 21,
+     "end": 24,
+     "kind": "term",
+     "term": "Audited TIV",
+     "by": "default_alias",
+     "context": "Audited tiv",
+     "time_mode": "current"
+    },
+    {
+     "text": "June 2025",
+     "start": 29,
+     "end": 38,
+     "kind": "period",
+     "label": "June 2025"
+    }
+   ],
+   "open_items": [
+    {
+     "item": "term",
+     "resolution": "default",
+     "text": "premium",
+     "start": 9,
+     "end": 16,
+     "family": {
+      "id": "premium",
+      "head_phrases": [
+       "premium",
+       "premiums"
+      ],
+      "default": "booked-premium"
+     },
+     "options": [
+      {
+       "label": "Gross Written Premium",
+       "id": "gross-written-premium",
+       "definition": "Premium written on policies in a period, before reinsurance and before any return of premium, booked on the day it is written.",
+       "kind": "term",
+       "default_alias": true
+      },
+      {
+       "label": "Booked Premium",
+       "id": "booked-premium",
+       "definition": "Premium as the ledger booked it on the day it was written.",
+       "kind": "term",
+       "default_alias": false
+      },
+      {
+       "label": "Certified Premium",
+       "id": "certified-premium",
+       "definition": "Premium after the month-end close signed it off.",
+       "kind": "term",
+       "default_alias": false
+      },
+      {
+       "label": "Reinstatement Premium",
+       "id": "reinstatement-premium",
+       "definition": "Premium paid to reinstate cover after a claim.",
+       "kind": "term",
+       "default_alias": false
+      }
+     ]
+    },
+    {
+     "item": "term",
+     "resolution": "default",
+     "text": "TIV",
+     "start": 21,
+     "end": 24,
+     "family": {
+      "id": "insured-value",
+      "head_phrases": [
+       "tiv",
+       "insured value"
+      ],
+      "default": "audited-tiv"
+     },
+     "options": [
+      {
+       "label": "Opening TIV",
+       "id": "opening-tiv",
+       "definition": "Insured value as the policy stood when it was first bound.",
+       "kind": "term",
+       "default_alias": false
+      },
+      {
+       "label": "Audited TIV",
+       "id": "audited-tiv",
+       "definition": "Insured value after the annual audit adjusted it.",
+       "kind": "term",
+       "default_alias": true
+      },
+      {
+       "label": "Ceded TIV",
+       "id": "ceded-tiv",
+       "definition": "Insured value passed to a reinsurer.",
+       "kind": "term",
+       "default_alias": false,
+       "only_under": {
+        "family": "premium",
+        "options": [
+         "reinstatement-premium"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
